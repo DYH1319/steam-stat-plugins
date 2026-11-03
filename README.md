@@ -90,9 +90,38 @@ npm test
 
 测试安装流程：设置 `STEAM_STAT_PLUGIN_REPOSITORY` 指向本仓库根目录（或任意镜像 URL），应用会从这里读取 `index.json`。
 
+## 贡献插件
+
+欢迎为你喜欢的游戏贡献插件，或改进已有插件。
+
+1. **先开 Issue**（推荐）：写明游戏名、AppID、存档位置和打算展示的内容，避免和别人重复做同一个游戏。
+2. **Fork 本仓库**，从 `main` 新建分支（如 `plugin/<插件 id>`）。
+3. **新建插件目录** `plugins/<插件 id>/`：
+   - `id` 只用小写字母、数字和连字符，且与目录名一致，建议用游戏英文简称（如 `isaac-rebirth`）；
+   - `manifest.json` 按 `schema/manifest.schema.json` 编写，`version` 从 `1.0.0` 开始；
+   - `parser.js` 是单文件、没有 `import`，只通过 `SteamStat.register()` 注册；
+   - 附上 `README.md`，写明支持的游戏版本、存档位置和报告内容。
+4. **本地验证**：
+   - 用 `node tools/run-plugin.mjs plugins/<插件 id> "<存档路径>" zh-CN` 检查输出；
+   - 设置 `STEAM_STAT_PLUGINS_DIR` 后在 Steam Stat 里实际查看报告（见上文「本地开发」），中英文界面都要检查；
+   - 在 `test/` 下补测试（参考 `test/isaac-rebirth.test.mjs`），确保 `npm test` 全部通过。
+5. **运行 `npm run build:index`**，把更新后的 `index.json` 一起提交。
+6. **提交 Pull Request**：描述里附上报告截图，并写明测试时的游戏版本。
+
+### 约定
+
+- **不要提交真实存档**：测试用最小化的构造数据，或通过环境变量读取本机存档（参考 `ISAAC_SAVE_PATH`）。
+- **只读、离线**：插件只处理传入的字节，不能联网，也不能写文件（沙箱同样不允许）。
+- **数据来源合规**：`data/` 里来自第三方（如游戏 Wiki）的数据要注明来源和许可，并登记到 `NOTICE.md`；不要提交游戏本体的资源文件。
+- **图片**：只用 `https` 地址，主机名要列入 `manifest.imageHosts`（Steam CDN 默认允许）。
+- **双语**：报告文本同时支持 `zh-CN` 和 `en-US`。
+- **修改已有插件**：必须提升 `manifest.json` 的 `version`（修复提升补丁号，新增内容提升次版本号），否则用户收不到更新。
+
 ## 发布
 
-1. 修改插件并提升 `manifest.json` 的 `version`（语义化版本）。
+维护者合并 PR 后：
+
+1. 确认插件 `manifest.json` 的 `version` 已提升（语义化版本）。
 2. `npm test`
 3. `npm run build:index` 重新生成 `index.json`（包含每个文件的 SHA-256，客户端逐个校验）。
 4. 提交并推送到 `main`。
