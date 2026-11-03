@@ -1,0 +1,13 @@
+{
+  "name": "steam-stat-plugins",
+  "private": true,
+  "description": "Save analysis plugins for Steam Stat",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "run-plugin": "node tools/run-plugin.mjs",
+    "build:index": "node tools/build-index.mjs",
+    "build:isaac-data": "node tools/isaac/build-data.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

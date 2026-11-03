@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "isaac-rebirth",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "name": {
+    "zh-CN": "以撒的结合：重生",
+    "en-US": "The Binding of Isaac: Rebirth"
+  },
+  "description": {
+    "zh-CN": "解析 persistentgamedata 存档：秘密与成就、全角色通关标记、道具图鉴、Boss 与挑战、游戏统计和怪物图鉴（支持 Rebirth 至 Repentance+）。",
+    "en-US": "Parses persistentgamedata saves: secrets, completion marks for every character, item collection, bosses and challenges, game stats and the bestiary (Rebirth through Repentance+)."
+  },
+  "author": "DYH1319",
+  "homepage": "https://github.com/DYH1319/steam-stat-plugins/tree/main/plugins/isaac-rebirth",
+  "appIds": [250900],
+  "entry": "parser.js",
+  "data": [
+    "data/collectibles.json",
+    "data/achievements.json",
+    "data/challenges.json",
+    "data/entities.json",
+    "data/static.json"
+  ],
+  "steamAchievements": true,
+  "maxFileSize": 1048576,
+  "imageHosts": ["static.wikia.nocookie.net"],
+  "locations": [
+    {
+      "id": "cloud",
+      "label": { "zh-CN": "Steam 云存档", "en-US": "Steam Cloud" },
+      "root": "steamUserdata",
+      "path": "250900/remote",
+      "files": ["rep+persistentgamedata?.dat", "rep_persistentgamedata?.dat", "abp_persistentgamedata?.dat", "ab_persistentgamedata?.dat", "persistentgamedata?.dat"]
+    },
+    {
+      "id": "local-repentance-plus",
+      "label": { "zh-CN": "本地存档（Repentance+）", "en-US": "Local saves (Repentance+)" },
+      "root": "documents",
+      "path": "My Games/Binding of Isaac Repentance+",
+      "files": ["rep+persistentgamedata?.dat", "persistentgamedata?.dat"]
+    },
+    {
+      "id": "local-repentance",
+      "label": { "zh-CN": "本地存档（Repentance）", "en-US": "Local saves (Repentance)" },
+      "root": "documents",
+      "path": "My Games/Binding of Isaac Repentance",
+      "files": ["rep_persistentgamedata?.dat", "persistentgamedata?.dat"]
+    },
+    {
+      "id": "local-afterbirth-plus",
+      "label": { "zh-CN": "本地存档（Afterbirth+）", "en-US": "Local saves (Afterbirth+)" },
+      "root": "documents",
+      "path": "My Games/Binding of Isaac Afterbirth+",
+      "files": ["abp_persistentgamedata?.dat", "persistentgamedata?.dat"]
+    },
+    {
+      "id": "backups-repentance-plus",
+      "label": { "zh-CN": "游戏自动备份（Repentance+）", "en-US": "Game auto backups (Repentance+)" },
+      "root": "documents",
+      "path": "My Games/Binding of Isaac Repentance+/save_backups",
+      "files": ["*.rep+persistentgamedata?.dat"]
+    },
+    {
+      "id": "backups-repentance",
+      "label": { "zh-CN": "游戏自动备份（Repentance）", "en-US": "Game auto backups (Repentance)" },
+      "root": "documents",
+      "path": "My Games/Binding of Isaac Repentance",
+      "files": ["*.rep_persistentgamedata?.dat"]
+    },
+    {
+      "id": "backups-afterbirth-plus",
+      "label": { "zh-CN": "游戏自动备份（Afterbirth+）", "en-US": "Game auto backups (Afterbirth+)" },
+      "root": "documents",
+      "path": "My Games/Binding of Isaac Afterbirth+",
+      "files": ["*.abp_persistentgamedata?.dat"]
+    }
+  ],
+  "detect": {
+    "files": ["*persistentgamedata*.dat"],
+    "magic": "ISAACNGSAVE"
+  }
+}

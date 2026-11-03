@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Steam Stat save analysis plugin manifest",
+  "type": "object",
+  "required": ["id", "version", "apiVersion", "name", "appIds", "entry"],
+  "$defs": {
+    "text": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "properties": { "zh-CN": { "type": "string" }, "en-US": { "type": "string" } }, "additionalProperties": false }
+      ]
+    },
+    "relativePath": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Relative path separated by '/', without '.', '..', backslashes, colons or a leading slash",
+      "pattern": "^(?!/)(?!.*(^|/)[.][.]?(/|$))[^:\\\\]+$"
+    },
+    "filePattern": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "File name wildcard (* and ? only), no directory separators",
+      "pattern": "^[^/:\\\\]+$"
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$", "description": "Must match the plugin folder name" },
+    "version": { "type": "string", "pattern": "^[0-9]+([.][0-9]+){0,3}([-+][0-9A-Za-z.-]+)?$" },
+    "apiVersion": { "const": 1 },
+    "name": { "$ref": "#/$defs/text" },
+    "description": { "$ref": "#/$defs/text" },
+    "author": { "type": "string" },
+    "homepage": { "type": "string", "format": "uri" },
+    "appIds": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 1 },
+    "entry": { "allOf": [{ "$ref": "#/$defs/relativePath" }, { "pattern": "[.]js$" }] },
+    "data": { "type": "array", "items": { "allOf": [{ "$ref": "#/$defs/relativePath" }, { "pattern": "[.]json$" }] } },
+    "steamAchievements": { "type": "boolean", "description": "Request official Steam achievement texts in the UI language" },
+    "maxFileSize": { "type": "integer", "minimum": 1, "maximum": 67108864 },
+    "imageHosts": { "type": "array", "items": { "type": "string" } },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "root", "files"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "$ref": "#/$defs/text" },
+          "root": { "enum": ["steamUserdata", "documents", "appData", "localAppData", "localLow", "savedGames", "gameInstall", "home", "xdgData", "xdgConfig"] },
+          "path": { "type": "string" },
+          "files": { "type": "array", "items": { "$ref": "#/$defs/filePattern" }, "minItems": 1 }
+        }
+      }
+    },
+    "detect": {
+      "type": "object",
+      "properties": {
+        "files": { "type": "array", "items": { "$ref": "#/$defs/filePattern" } },
+        "magic": { "type": "string", "description": "ASCII prefix of the file" }
+      }
+    }
+  }
+}

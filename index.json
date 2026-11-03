@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "isaac-rebirth",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "name": {
+        "zh-CN": "以撒的结合：重生",
+        "en-US": "The Binding of Isaac: Rebirth"
+      },
+      "description": {
+        "zh-CN": "解析 persistentgamedata 存档：秘密与成就、全角色通关标记、道具图鉴、Boss 与挑战、游戏统计和怪物图鉴（支持 Rebirth 至 Repentance+）。",
+        "en-US": "Parses persistentgamedata saves: secrets, completion marks for every character, item collection, bosses and challenges, game stats and the bestiary (Rebirth through Repentance+)."
+      },
+      "author": "DYH1319",
+      "appIds": [
+        250900
+      ],
+      "path": "plugins/isaac-rebirth",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 2142,
+          "sha256": "d2da401d2f488a41bfa3e099afc86748fd0258c235223d24591ccbec5c8bf3cd"
+        },
+        {
+          "path": "data/achievements.json",
+          "size": 140979,
+          "sha256": "0891d8ad66e39224004a9955fe049029af0db09b421d3f26932573d4fa14f029"
+        },
+        {
+          "path": "data/challenges.json",
+          "size": 1388,
+          "sha256": "db4d7d233d867591c3e3286891e9cf6a437840ab16933989adb9c7228d8964ba"
+        },
+        {
+          "path": "data/collectibles.json",
+          "size": 139082,
+          "sha256": "142d4e87ed4452e2858d8c4fb7a39b62f6445ce7483ba6c76139ef705c86b877"
+        },
+        {
+          "path": "data/entities.json",
+          "size": 99515,
+          "sha256": "4a574a05a14c284570a6d1ca65832724b046e8cb57c94ee0143ba2a8fafe65c7"
+        },
+        {
+          "path": "data/static.json",
+          "size": 9130,
+          "sha256": "4df1bfc4cf25d097b50dc60388aaf855c8f9fa40559eccb735e0c00885d719c3"
+        },
+        {
+          "path": "manifest.json",
+          "size": 3289,
+          "sha256": "97861460036557f5c50e12ab8dc3436d9693adc1471de4777ac9c48b891dc354"
+        },
+        {
+          "path": "parser.js",
+          "size": 22947,
+          "sha256": "f5ff879b8445db4ca3638737b5bfb69761f281541a6da64aedd985199b8f278b"
+        }
+      ]
+    }
+  ]
+}

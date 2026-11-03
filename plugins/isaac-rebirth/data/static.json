@@ -1,0 +1,144 @@
+{
+  "characters": [
+    { "key": "isaac", "en": "Isaac", "zh": "以撒" },
+    { "key": "magdalene", "en": "Magdalene", "zh": "抹大拉" },
+    { "key": "cain", "en": "Cain", "zh": "该隐" },
+    { "key": "judas", "en": "Judas", "zh": "犹大" },
+    { "key": "blueBaby", "en": "???", "zh": "???（蓝人）" },
+    { "key": "eve", "en": "Eve", "zh": "夏娃" },
+    { "key": "samson", "en": "Samson", "zh": "参孙" },
+    { "key": "azazel", "en": "Azazel", "zh": "阿撒泻勒" },
+    { "key": "lazarus", "en": "Lazarus", "zh": "拉撒路" },
+    { "key": "eden", "en": "Eden", "zh": "伊甸" },
+    { "key": "lost", "en": "The Lost", "zh": "游魂" },
+    { "key": "lilith", "en": "Lilith", "zh": "莉莉丝" },
+    { "key": "keeper", "en": "Keeper", "zh": "店主" },
+    { "key": "apollyon", "en": "Apollyon", "zh": "亚玻伦" },
+    { "key": "forgotten", "en": "The Forgotten", "zh": "遗骸" },
+    { "key": "bethany", "en": "Bethany", "zh": "伯大尼" },
+    { "key": "jacobEsau", "en": "Jacob & Esau", "zh": "雅各和以扫" },
+    { "key": "tIsaac", "en": "Tainted Isaac", "zh": "堕化以撒", "tainted": true },
+    { "key": "tMagdalene", "en": "Tainted Magdalene", "zh": "堕化抹大拉", "tainted": true },
+    { "key": "tCain", "en": "Tainted Cain", "zh": "堕化该隐", "tainted": true },
+    { "key": "tJudas", "en": "Tainted Judas", "zh": "堕化犹大", "tainted": true },
+    { "key": "tBlueBaby", "en": "Tainted ???", "zh": "堕化 ???", "tainted": true },
+    { "key": "tEve", "en": "Tainted Eve", "zh": "堕化夏娃", "tainted": true },
+    { "key": "tSamson", "en": "Tainted Samson", "zh": "堕化参孙", "tainted": true },
+    { "key": "tAzazel", "en": "Tainted Azazel", "zh": "堕化阿撒泻勒", "tainted": true },
+    { "key": "tLazarus", "en": "Tainted Lazarus", "zh": "堕化拉撒路", "tainted": true },
+    { "key": "tEden", "en": "Tainted Eden", "zh": "堕化伊甸", "tainted": true },
+    { "key": "tLost", "en": "Tainted Lost", "zh": "堕化游魂", "tainted": true },
+    { "key": "tLilith", "en": "Tainted Lilith", "zh": "堕化莉莉丝", "tainted": true },
+    { "key": "tKeeper", "en": "Tainted Keeper", "zh": "堕化店主", "tainted": true },
+    { "key": "tApollyon", "en": "Tainted Apollyon", "zh": "堕化亚玻伦", "tainted": true },
+    { "key": "tForgotten", "en": "Tainted Forgotten", "zh": "堕化遗骸", "tainted": true },
+    { "key": "tBethany", "en": "Tainted Bethany", "zh": "堕化伯大尼", "tainted": true },
+    { "key": "tJacob", "en": "Tainted Jacob", "zh": "堕化雅各", "tainted": true }
+  ],
+  "marks": [
+    { "key": "momsHeart", "en": "Mom's Heart", "zh": "妈妈的心脏" },
+    { "key": "isaac", "en": "Isaac", "zh": "以撒" },
+    { "key": "satan", "en": "Satan", "zh": "撒但" },
+    { "key": "bossRush", "en": "Boss Rush", "zh": "Boss Rush" },
+    { "key": "blueBaby", "en": "???", "zh": "???（蓝人）" },
+    { "key": "lamb", "en": "The Lamb", "zh": "羔羊" },
+    { "key": "megaSatan", "en": "Mega Satan", "zh": "大撒但" },
+    { "key": "greed", "en": "Ultra Greed", "zh": "贪婪模式" },
+    { "key": "hush", "en": "Hush", "zh": "死寂" },
+    { "key": "delirium", "en": "Delirium", "zh": "精神错乱" },
+    { "key": "mother", "en": "Mother", "zh": "母亲" },
+    { "key": "beast", "en": "The Beast", "zh": "祸兽" }
+  ],
+  "statGroups": [
+    {
+      "key": "game", "en": "Game stats", "zh": "游戏统计",
+      "items": [
+        { "id": 10, "en": "Deaths", "zh": "死亡次数" },
+        { "id": 1, "en": "Mom kills", "zh": "击败妈妈次数" },
+        { "id": 23, "en": "Best streak", "zh": "最佳连胜" },
+        { "id": 22, "en": "Current streak", "zh": "当前连胜" },
+        { "id": 498, "en": "Best online streak", "zh": "最佳联机连胜" },
+        { "id": 21, "en": "Eden tokens", "zh": "伊甸币" },
+        { "id": 190, "en": "Dailies played", "zh": "每日挑战次数" },
+        { "id": 193, "en": "Dailies won", "zh": "每日挑战胜利" },
+        { "id": 192, "en": "Daily streak", "zh": "每日挑战连胜" }
+      ]
+    },
+    {
+      "key": "bosses", "en": "Boss kills", "zh": "Boss 击杀",
+      "items": [
+        { "id": 11, "en": "Isaac kills", "zh": "击败以撒" },
+        { "id": 13, "en": "Satan kills", "zh": "击败撒但" },
+        { "id": 24, "en": "??? kills", "zh": "击败 ???" },
+        { "id": 25, "en": "Lamb kills", "zh": "击败羔羊" },
+        { "id": 26, "en": "Mega Satan kills", "zh": "击败大撒但" },
+        { "id": 158, "en": "Hush kills", "zh": "击败死寂" },
+        { "id": 187, "en": "Delirium kills", "zh": "击败精神错乱" },
+        { "id": 491, "en": "Mother kills", "zh": "击败母亲" },
+        { "id": 492, "en": "Beast kills", "zh": "击败祸兽" },
+        { "id": 493, "en": "Baby Plum kills", "zh": "击败梅子宝宝" },
+        { "id": 111, "en": "Boss Rushes cleared", "zh": "Boss Rush 完成" }
+      ]
+    },
+    {
+      "key": "shopping", "en": "Shopping", "zh": "购物",
+      "items": [
+        { "id": 197, "en": "Items bought", "zh": "购买商品" },
+        { "id": 12, "en": "Shopkeepers killed", "zh": "击杀店主" },
+        { "id": 15, "en": "Angel deals taken", "zh": "天使交易" },
+        { "id": 16, "en": "Devil deals taken", "zh": "恶魔交易" },
+        { "id": 20, "en": "Donation machine coins", "zh": "捐款机硬币" },
+        { "id": 115, "en": "Greed donation machine coins", "zh": "贪婪捐款机硬币" }
+      ]
+    },
+    {
+      "key": "gambling", "en": "Gambling", "zh": "赌博",
+      "items": [
+        { "id": 9, "en": "Arcades entered", "zh": "进入赌博房" },
+        { "id": 14, "en": "Shell games played", "zh": "猜壳游戏" },
+        { "id": 17, "en": "Blood donation machine used", "zh": "献血机使用" },
+        { "id": 18, "en": "Slot machines broken", "zh": "炸毁老虎机" },
+        { "id": 198, "en": "Golden chests opened", "zh": "打开金箱子" },
+        { "id": 199, "en": "Secret room walls opened", "zh": "炸开隐藏房" }
+      ]
+    },
+    {
+      "key": "chaos", "en": "Chaos", "zh": "破坏",
+      "items": [
+        { "id": 2, "en": "Rocks destroyed", "zh": "摧毁石头" },
+        { "id": 3, "en": "Tinted rocks destroyed", "zh": "摧毁标记石" },
+        { "id": 4, "en": "Super special rocks destroyed", "zh": "摧毁特殊石头" },
+        { "id": 5, "en": "Poop destroyed", "zh": "摧毁大便" },
+        { "id": 194, "en": "Rainbow poop destroyed", "zh": "摧毁彩虹大便" },
+        { "id": 6, "en": "Pills eaten", "zh": "吃药" },
+        { "id": 196, "en": "Cards used", "zh": "使用卡牌" },
+        { "id": 195, "en": "Batteries collected", "zh": "收集电池" },
+        { "id": 494, "en": "Battery bums killed", "zh": "击杀电池乞丐" }
+      ]
+    },
+    {
+      "key": "misc", "en": "Misc", "zh": "其他",
+      "items": [
+        { "id": 202, "en": "Beds used", "zh": "使用床" },
+        { "id": 495, "en": "Battery bum collectible payouts", "zh": "电池乞丐给出道具" },
+        { "id": 7, "en": "XIII - Death used", "zh": "使用 XIII 死神" }
+      ]
+    }
+  ],
+  "bosses": {
+    "1": "Monstro", "2": "Larry Jr.", "3": "Chub", "4": "Gurdy", "5": "Monstro II", "6": "Mom", "7": "Scolex", "8": "Mom's Heart",
+    "9": "Famine", "10": "Pestilence", "11": "War", "12": "Death", "13": "Duke of Flies", "14": "Peep", "15": "Loki", "16": "Blastocyst",
+    "17": "Gemini", "18": "Fistula", "19": "Gish", "20": "Steven", "21": "C.H.A.D.", "22": "Headless Horseman", "23": "The Fallen", "24": "Satan",
+    "25": "It Lives", "26": "The Hollow", "27": "The Carrion Queen", "28": "Gurdy Jr.", "29": "The Husk", "30": "The Bloat", "31": "Lokii", "32": "The Blighted Ovum",
+    "33": "Teratoma", "34": "The Widow", "35": "Mask of Infamy", "36": "The Wretched", "37": "Pin", "38": "Conquest", "39": "Isaac", "40": "???",
+    "41": "Daddy Long Legs", "42": "Triachnid", "43": "The Haunt", "44": "Dingle", "45": "Mega Maw", "46": "The Gate", "47": "Mega Fatty", "48": "The Cage",
+    "49": "Mama Gurdy", "50": "Dark One", "51": "The Adversary", "52": "Polycephalus", "53": "Mr. Fred", "54": "The Lamb", "55": "Mega Satan", "56": "Gurglings",
+    "57": "The Stain", "58": "Brownie", "59": "The Forsaken", "60": "Little Horn", "61": "Rag Man", "62": "Ultra Greed", "63": "Hush", "64": "Dangle",
+    "65": "Turdlings", "66": "The Frail", "67": "Rag Mega", "68": "Sisters Vis", "69": "Big Horn", "70": "Delirium", "71": "Ultra Greedier", "72": "The Matriarch",
+    "73": "The Pile", "74": "Reap Creep", "75": "Lil Blub", "76": "Wormwood", "77": "The Rainmaker", "78": "The Visage", "79": "The Siren", "80": "Tuff Twins",
+    "81": "The Heretic", "82": "Hornfel", "83": "Great Gideon", "84": "Baby Plum", "85": "The Scourge", "86": "Chimera", "87": "Rotgut", "88": "Mother",
+    "89": "Mom (Mausoleum)", "90": "Mom's Heart (Mausoleum)", "91": "Min-Min", "92": "Clog", "93": "Singe", "94": "Bumbino", "95": "Colostomia", "96": "The Shell",
+    "97": "Turdlet", "98": "Raglich", "99": "Dogma", "100": "The Beast", "101": "Horny Boys", "102": "Clutch", "103": "Cadavra"
+  },
+  "deadGodAchievement": 637
+}
