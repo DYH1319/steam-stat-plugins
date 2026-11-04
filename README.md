@@ -1,6 +1,6 @@
 # Steam Stat 存档分析插件
 
-[Steam Stat](https://github.com/DYH1319/steam-stat) 的存档分析插件仓库。每个插件负责一个游戏：声明存档在哪里、怎么识别，并把原始存档解析成一份**针对这个游戏**的详细报告（例如以撒的结合中每个角色的通关标记、怪物图鉴里击杀最多的怪物）。
+Steam Stat 的**插件仓**（存档分析插件）。每个插件负责一个游戏：声明存档在哪里、怎么识别，并把原始存档解析成一份**针对这个游戏**的详细报告（例如以撒的结合中每个角色的通关标记、怪物图鉴里击杀最多的怪物）。
 
 Steam Stat 会在应用内列出本仓库的插件，用户可以一键安装和更新（优先 GitHub Raw，国内网络优化时优先 jsDelivr）。
 
@@ -20,7 +20,7 @@ index.json                     由 tools/build-index.mjs 生成，客户端据�
 
 ## 运行模型
 
-1. **Host（Steam Stat 后端）** 按 `manifest.locations` 在本机定位原始存档，**只读**读取（共享只读打开，绝不写回）。用户也可以手动选择文件，Host 按 `detect`（文件名通配 + 文件头）匹配插件。
+1. **Host（[后端仓](https://github.com/DYH1319/steam-stat)的 .NET 进程）** 按 `manifest.locations` 在本机定位原始存档，**只读**读取（共享只读打开，绝不写回）。用户也可以手动选择文件，Host 按 `detect`（文件名通配 + 文件头）匹配插件。
 2. **渲染层** 把存档字节、`manifest.data` 中的 JSON 和（可选的）Steam 官方成就文本交给插件。
 3. **插件** 在沙箱 iframe 中运行：
    - `sandbox="allow-scripts"`（独立 origin），没有 `window.electron`、Node、存储与 Cookie；
@@ -75,6 +75,16 @@ index.json                     由 tools/build-index.mjs 生成，客户端据�
 ### 存档位置
 
 `locations[].root` 可选：`steamUserdata`（逐个遍历 `userdata/<accountId>`，报告会带上对应账号）、`documents`、`appData`、`localAppData`、`localLow`、`savedGames`、`gameInstall`（`appIds` 的安装目录）、`home`、`xdgData`、`xdgConfig`。`path` 为相对路径，`files` 为文件名通配（只支持 `*` 和 `?`，不递归）。
+
+## 相关仓库
+
+| 称呼 | 仓库 | 说明 |
+|---|---|---|
+| **后端仓** | [`DYH1319/steam-stat`](https://github.com/DYH1319/steam-stat) | .NET Host + Core + IPC 契约；Releases 是下载入口 |
+| **UI 仓** | 私有 | Vue 渲染层与发行构建，以 submodule 引用后端仓 |
+| **Electron.NET fork 仓** | [`DYH1319/Electron.NET`](https://github.com/DYH1319/Electron.NET) | 自维护的 Electron.NET fork，后端仓 submodule `third_party/Electron.NET` |
+| **公共数据仓** | [`DYH1319/steam-stat-public-data`](https://github.com/DYH1319/steam-stat-public-data) | 游戏元数据与成就 schema，Host 运行时下载 |
+| **插件仓** | [`DYH1319/steam-stat-plugins`](https://github.com/DYH1319/steam-stat-plugins) | 存档分析插件，Host 运行时安装 |
 
 ## 本地开发
 
