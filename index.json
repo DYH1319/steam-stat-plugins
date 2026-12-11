@@ -60,6 +60,40 @@
           "sha256": "f5ff879b8445db4ca3638737b5bfb69761f281541a6da64aedd985199b8f278b"
         }
       ]
+    },
+    {
+      "id": "stardew-valley",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "name": {
+        "zh-CN": "星露谷物语",
+        "en-US": "Stardew Valley"
+      },
+      "description": {
+        "zh-CN": "读取 SaveGameInfo，查看农场、游戏内日期、资金和技能等级。",
+        "en-US": "Reads SaveGameInfo to show the farm, in-game date, wallet balance and skill levels."
+      },
+      "appIds": [
+        413150
+      ],
+      "path": "plugins/stardew-valley",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 702,
+          "sha256": "e78be21a59ac249cf7f04acf38234bb9daf8d5c3448511ca0afed8a3b89c25f4"
+        },
+        {
+          "path": "manifest.json",
+          "size": 1319,
+          "sha256": "d49eaf3e6a15ac5ead901a587228c903be08cd3beba9ecc5f08d1b623e4062a7"
+        },
+        {
+          "path": "parser.js",
+          "size": 5409,
+          "sha256": "56d31d71dbcb410dc6124a99652b762eac5318f81aa4fc9b453d1421c0803046"
+        }
+      ]
     }
   ]
 }

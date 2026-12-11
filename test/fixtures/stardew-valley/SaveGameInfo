@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Farmer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <name>Robin &amp; Lin</name>
+  <farmName>春&#x5c71;</farmName>
+  <yearForSaveGame>2</yearForSaveGame>
+  <seasonForSaveGame>summer</seasonForSaveGame>
+  <dayOfMonthForSaveGame>14</dayOfMonthForSaveGame>
+  <items><Item><name>Not the farmer</name><money>882</money></Item></items>
+  <money>12345</money>
+  <millisecondsPlayed>3720000</millisecondsPlayed>
+  <farmingLevel>8</farmingLevel>
+  <fishingLevel>3</fishingLevel>
+  <foragingLevel>0</foragingLevel>
+  <miningLevel>4</miningLevel>
+  <combatLevel>2</combatLevel>
+</Farmer>

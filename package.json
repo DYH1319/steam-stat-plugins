@@ -7,7 +7,13 @@
     "test": "node --test test/*.test.mjs",
     "run-plugin": "node tools/run-plugin.mjs",
     "build:index": "node tools/build-index.mjs",
-    "build:isaac-data": "node tools/isaac/build-data.mjs"
+    "build:isaac-data": "node tools/isaac/build-data.mjs",
+    "check:index": "node tools/build-index.mjs --check"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
 }

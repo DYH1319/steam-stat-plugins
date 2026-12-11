@@ -12,7 +12,7 @@ export async function loadPlugin(directory) {
   const code = await readFile(join(directory, manifest.entry), 'utf8')
   let registered = null
   // 与沙箱一致：只提供 SteamStat.register，不提供 require / module / 网络
-  const context = vm.createContext({ SteamStat: { register: (plugin) => { registered = plugin } } })
+  const context = vm.createContext({ TextDecoder, SteamStat: { register: (plugin) => { registered = plugin } } })
   vm.runInContext(code, context, { filename: manifest.entry, timeout: 5000 })
   if (!registered || registered.apiVersion !== 1 || typeof registered.analyze !== 'function') {
     throw new Error('plugin did not register an apiVersion 1 analyzer')

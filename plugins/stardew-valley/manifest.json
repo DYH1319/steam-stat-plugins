@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "id": "stardew-valley",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "name": { "zh-CN": "星露谷物语", "en-US": "Stardew Valley" },
+  "description": {
+    "zh-CN": "读取 SaveGameInfo，查看农场、游戏内日期、资金和技能等级。",
+    "en-US": "Reads SaveGameInfo to show the farm, in-game date, wallet balance and skill levels."
+  },
+  "appIds": [413150],
+  "entry": "parser.js",
+  "maxFileSize": 1048576,
+  "locations": [
+    {
+      "id": "windows",
+      "label": { "zh-CN": "本地存档", "en-US": "Local saves" },
+      "root": "appData",
+      "path": "StardewValley/Saves",
+      "searchSubdirectories": true,
+      "files": ["SaveGameInfo"]
+    },
+    {
+      "id": "linux",
+      "label": { "zh-CN": "本地存档", "en-US": "Local saves" },
+      "root": "xdgConfig",
+      "path": "StardewValley/Saves",
+      "searchSubdirectories": true,
+      "files": ["SaveGameInfo"]
+    },
+    {
+      "id": "flatpak",
+      "label": { "zh-CN": "本地存档（Steam Flatpak）", "en-US": "Local saves (Steam Flatpak)" },
+      "root": "home",
+      "path": ".var/app/com.valvesoftware.Steam/.config/StardewValley/Saves",
+      "searchSubdirectories": true,
+      "files": ["SaveGameInfo"]
+    }
+  ],
+  "detect": { "files": ["SaveGameInfo"] }
+}

@@ -74,7 +74,7 @@ index.json                     由 tools/build-index.mjs 生成，客户端据�
 
 ### 存档位置
 
-`locations[].root` 可选：`steamUserdata`（逐个遍历 `userdata/<accountId>`，报告会带上对应账号）、`documents`、`appData`、`localAppData`、`localLow`、`savedGames`、`gameInstall`（`appIds` 的安装目录）、`home`、`xdgData`、`xdgConfig`。`path` 为相对路径，`files` 为文件名通配（只支持 `*` 和 `?`，不递归）。
+`locations[].root` 可选：`steamUserdata`（逐个遍历 `userdata/<accountId>`，报告会带上对应账号）、`documents`、`appData`、`localAppData`、`localLow`、`savedGames`、`gameInstall`（`appIds` 的安装目录）、`home`、`xdgData`、`xdgConfig`。`path` 为相对路径，`files` 为文件名通配（只支持 `*` 和 `?`）。需要查找存档根目录下的槽位文件夹时可设 `searchSubdirectories: true`，Host 最多深入一层，且不会跟随链接。
 
 ## 相关仓库
 
@@ -93,7 +93,7 @@ index.json                     由 tools/build-index.mjs 生成，客户端据�
 node tools/run-plugin.mjs plugins/isaac-rebirth "<存档路径>" zh-CN
 
 # 测试（不提交真实存档；设置 ISAAC_SAVE_PATH 可额外用真实存档验证）
-npm test
+pnpm test
 ```
 
 在 Steam Stat 中调试：设置环境变量 `STEAM_STAT_PLUGINS_DIR` 指向本仓库的 `plugins` 目录，应用会直接加载这里的插件（标记为「开发」），改完代码在「存档分析 → 插件」点「重新加载」即可。
@@ -114,8 +114,8 @@ npm test
 4. **本地验证**：
    - 用 `node tools/run-plugin.mjs plugins/<插件 id> "<存档路径>" zh-CN` 检查输出；
    - 设置 `STEAM_STAT_PLUGINS_DIR` 后在 Steam Stat 里实际查看报告（见上文「本地开发」），中英文界面都要检查；
-   - 在 `test/` 下补测试（参考 `test/isaac-rebirth.test.mjs`），确保 `npm test` 全部通过。
-5. **运行 `npm run build:index`**，把更新后的 `index.json` 一起提交。
+   - 在 `test/` 下补固定存档回归；仓库 CI 会校验 manifest、索引路径及哈希，并运行解析测试。
+5. **运行 `pnpm build:index`**，把更新后的 `index.json` 一起提交。用 `pnpm check:index` 检查索引而不写文件。
 6. **提交 Pull Request**：描述里附上报告截图，并写明测试时的游戏版本。
 
 ### 约定
@@ -132,8 +132,8 @@ npm test
 维护者合并 PR 后：
 
 1. 确认插件 `manifest.json` 的 `version` 已提升（语义化版本）。
-2. `npm test`
-3. `npm run build:index` 重新生成 `index.json`（包含每个文件的 SHA-256，客户端逐个校验）。
+2. `pnpm test`
+3. `pnpm build:index` 重新生成 `index.json`（包含每个文件的 SHA-256，客户端逐个校验）。
 4. 提交并推送到 `main`。
 
 ## 许可

@@ -48,6 +48,7 @@
           "label": { "$ref": "#/$defs/text" },
           "root": { "enum": ["steamUserdata", "documents", "appData", "localAppData", "localLow", "savedGames", "gameInstall", "home", "xdgData", "xdgConfig"] },
           "path": { "type": "string" },
+          "searchSubdirectories": { "type": "boolean", "description": "Include immediate child directories without recursing deeper" },
           "files": { "type": "array", "items": { "$ref": "#/$defs/filePattern" }, "minItems": 1 }
         }
       }
